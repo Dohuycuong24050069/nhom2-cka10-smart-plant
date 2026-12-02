@@ -1,0 +1,133 @@
+Issue Key,Issue Type,Summary,Description,Epic Link,Sprint,Priority,Story Points,Assignee,Due Date
+CKA10-1,Task,"Khởi tạo Jira Project, Git Repo & Quy trình Scrum","Tạo dự án Jira (Scrum Board, Epics E1–E6, Workflow 4 cột), phân quyền 3 thành viên; tạo Git repository (nhánh main/dev, template PR); tổ chức Sprint 1 Planning.
+
+Definition of Done:
+- Jira Board có đủ Epic/Sprint 1–3; Git repo sẵn sàng với README và quy ước commit.",CKA10-E1,CKA10 Sprint 1,Highest,2,Đỗ Huy Cường,2026-11-26
+CKA10-2,Story,"Khảo sát sâu bệnh cây ớt & giá đỗ, chốt bộ nhãn AI","Nghiên cứu đặc điểm nhận diện: Ớt (bọ trĩ, rệp muội, bọ phấn trắng, sâu khoang, thán thư, đốm lá vi khuẩn) và Giá đỗ (nấm mốc trắng Rhizopus, thối nhũn Erwinia). Chốt danh sách class và quy chuẩn chụp ảnh.
+
+Definition of Done:
+- Tài liệu đặc tả 8+ lớp nhãn sâu bệnh, tiêu chí phân biệt và kế hoạch thu thập ≥ 1.500 ảnh.",CKA10-E2,CKA10 Sprint 1,High,3,Đỗ Huy Cường,2026-11-29
+CKA10-3,Task,Chuẩn bị môi trường huấn luyện YOLOv8 & cấu hình Camera AI,"Cài đặt PyTorch, Ultralytics YOLOv8-nano, Roboflow/LabelImg; kiểm tra chất lượng khung hình từ Camera USB HD gắn máy tính dưới ánh sáng vườn ớt và buồng tối giá đỗ.
+
+Definition of Done:
+- Script test camera chạy ổn định ≥ 30 FPS; môi trường train YOLOv8 sẵn sàng.",CKA10-E2,CKA10 Sprint 1,Medium,2,Đỗ Huy Cường,2026-12-01
+CKA10-4,Story,Thiết kế sơ đồ nguyên lý & Đấu nối phần cứng Mô hình 1,"Kiểm tra nguồn 5V ≥ 2A và ESP32-S3 (CH343); đấu nối bus I2C (SDA GPIO8, SCL GPIO9) cho AHT20 (0x38), BH1750 (0x23), OLED SSD1306 (0x3C); đấu cảm biến đất GPIO7; đấu L298N điều khiển Quạt (GPIO17/16/15) & Bơm 1 (GPIO4/6/5).
+
+Definition of Done:
+- Sơ đồ chân GPIO đầy đủ; mạch Mô hình 1 cấp nguồn an toàn, quét I2C nhận đủ 3 địa chỉ 0x38, 0x23, 0x3C.",CKA10-E3,CKA10 Sprint 1,Highest,5,Vương Đạt Kiến Phong,2026-11-29
+CKA10-5,Task,"Thiết kế kiến trúc hệ thống, giao thức Serial/JSON & ERD CSDL","Thống nhất gói tin JSON giữa ESP32-S3 ↔ Edge PC/Backend qua USB CH343 (115200 bps); thiết kế ERD bảng Sensors, Detections, ActuatorsLogs, Alerts, Devices.
+
+Definition of Done:
+- Tài liệu đặc tả API/Serial JSON và file schema SQL được cả nhóm duyệt.",CKA10-E4,CKA10 Sprint 1,High,3,Vương Đạt Kiến Phong,2026-12-01
+CKA10-6,Story,"Thiết kế Wireframe UI/UX cho Web Dashboard, Mobile & OLED","Thiết kế layout màn hình OLED 128x64 (chế độ Auto/Manual, Ớt/Giá đỗ, số đo, trạng thái bơm/quạt/còi); thiết kế wireframe Figma/mockup cho Web Dashboard & App Flutter.
+
+Definition of Done:
+- Mockup OLED 128x64, Web Dashboard và 4 màn hình chính Mobile App được nhóm thống nhất.",CKA10-E5,CKA10 Sprint 1,High,3,Hoàng Bá Bảo Tân,2026-11-29
+CKA10-7,Task,Khởi tạo source code khung Frontend Web & Project Flutter,"Tạo project Web (React/Next/HTML-JS tùy stack nhóm) và project Flutter; cấu hình thư viện biểu đồ, WebSocket client và kết nối REST API mẫu.
+
+Definition of Done:
+- Web & Flutter app build thành công bản skeleton chạy được trên local/emulator.",CKA10-E5,CKA10 Sprint 1,Medium,2,Hoàng Bá Bảo Tân,2026-12-01
+CKA10-8,Story,Thu thập & tiền xử lý tập dữ liệu ảnh sâu bệnh cây ớt và giá đỗ,"Chụp ảnh thực tế từ camera hệ thống kết hợp dữ liệu bổ sung (bọ trĩ, rệp, bọ phấn, sâu khoang, thán thư, đốm lá, mốc trắng, thối nhũn); lọc nhiễu, cân bằng lớp và tăng cường dữ liệu (augmentation).
+
+Definition of Done:
+- Đạt tối thiểu 1.500–2.000 ảnh đã làm sạch và phân chia train/val/test (70/20/10).",CKA10-E2,CKA10 Sprint 1,Highest,5,Đỗ Huy Cường,2026-12-06
+CKA10-9,Task,Gán nhãn bounding-box (YOLO format) & Thiết kế luật Fuzzy Logic nháp,"Hoàn tất gán nhãn bounding-box trên Roboflow/LabelImg; xây dựng bảng luật mờ (Fuzzy Rules) đầu vào (mật độ sâu bệnh %, nhiệt độ, ẩm không khí, ẩm đất) → đầu ra (Cấp 1/2/3, Quạt).
+
+Definition of Done:
+- File data.yaml đạt chuẩn YOLO; bảng hàm thành viên & luật mờ được tài liệu hóa.",CKA10-E2,CKA10 Sprint 1,High,3,Đỗ Huy Cường,2026-12-08
+CKA10-10,Story,Lập trình Firmware ESP32-S3 đọc cảm biến & điều khiển L298N (Mô hình 1),"Đọc AHT20 (nhiệt/ẩm), BH1750 (lux), ADC đất GPIO7 chu kỳ 1s/lần; điều khiển PWM Quạt (GPIO17/16/15) và Bơm 1 (GPIO4/6/5) qua lệnh Serial JSON; cài đặt ngắt ngoài nút BOOT (GPIO0) ALL OFF ≤ 0.1s.
+
+Definition of Done:
+- ESP32-S3 gửi JSON telemetry đúng chu kỳ 1s; nhấn BOOT ngắt toàn bộ tải ≤ 0.1s.",CKA10-E3,CKA10 Sprint 1,Highest,5,Vương Đạt Kiến Phong,2026-12-05
+CKA10-11,Story,"Xây dựng Backend API cốt lõi, Database & Serial Bridge","Cài đặt FastAPI/Node.js + PostgreSQL/SQLite; viết service đọc Serial USB (CH343 115200) lưu lịch sử cảm biến; cung cấp REST API lấy thông số mới nhất & lịch sử.
+
+Definition of Done:
+- Dữ liệu từ ESP32-S3 tự động lưu vào DB; API GET /telemetry & POST /control hoạt động ổn định.",CKA10-E4,CKA10 Sprint 1,High,4,Vương Đạt Kiến Phong,2026-12-08
+CKA10-12,Story,Lập trình giao diện hiển thị tại chỗ OLED SSD1306 (128x64),"Viết module hiển thị trên OLED SSD1306: chế độ Auto/Manual, loại cây (Ớt / Giá đỗ), nhiệt độ, độ ẩm KK, ánh sáng lux, độ ẩm đất, icon/trạng thái Quạt, Bơm 1–3, Còi.
+
+Definition of Done:
+- OLED cập nhật mượt mỗi 1s không nhấp nháy, hiển thị đủ và rõ ràng tất cả thông số.",CKA10-E3,CKA10 Sprint 1,High,3,Hoàng Bá Bảo Tân,2026-12-06
+CKA10-13,Task,Lập bộ Test Plan & Demo Review Sprint 1,"Soạn thảo khung kịch bản kiểm thử T01–T05 theo tiêu chí nghiệm thu; cả nhóm chạy thử Mô hình 1 với Mentor/GV và tổ chức Sprint 1 Review & Retrospective.
+
+Definition of Done:
+- Tài liệu Test Plan T01–T05 hoàn tất; biên bản Sprint 1 Review/Retro được cập nhật trên Jira.",CKA10-E6,CKA10 Sprint 1,Medium,2,Hoàng Bá Bảo Tân,2026-12-08
+CKA10-14,Story,Huấn luyện & tinh chỉnh mô hình YOLOv8-nano nhận diện sâu bệnh,"Train YOLOv8n trên tập dữ liệu cây ớt và giá đỗ; đánh giá confusion matrix, tinh chỉnh hyperparameter để đạt mAP50 ≥ 88%, Precision ≥ 85%, Recall ≥ 85%.
+
+Definition of Done:
+- File weights best.pt đạt mAP50 ≥ 88%, Precision ≥ 85%, Recall ≥ 85% trên tập test.",CKA10-E2,CKA10 Sprint 2,Highest,5,Đỗ Huy Cường,2026-12-13
+CKA10-15,Story,Cài đặt bộ suy luận mờ (Fuzzy Logic Engine) bằng Python,"Hiện thực hóa bộ điều khiển mờ (scikit-fuzzy): tính điểm mức độ dịch hại từ mật độ bounding-box AI và điều kiện môi trường, xuất quyết định Quạt, Bơm 1 (Cấp 1), Bơm 2/3 (Cấp 2), Buzzer (Cấp 3 ≥ 70%).
+
+Definition of Done:
+- Module Fuzzy chạy unit test chính xác các ngưỡng Cấp 1, Cấp 2 (Ớt/Giá đỗ) và Cấp 3.",CKA10-E2,CKA10 Sprint 2,High,3,Đỗ Huy Cường,2026-12-15
+CKA10-16,Story,"Đấu nối mở rộng Relay 2 kênh, Bơm 2, Bơm 3 & Còi Buzzer 5V","Lắp đặt và đi dây an toàn cho Module Relay kích dòng Bơm 2 phun sương thuốc ớt (GPIO10), Bơm 3 phun sương dung dịch giá đỗ (GPIO11) và Còi Buzzer 5V (GPIO12); cập nhật Firmware ESP32-S3 nhận lệnh điều khiển đầy đủ.
+
+Definition of Done:
+- Bơm 2, Bơm 3, Buzzer đóng ngắt chính xác từ lệnh Serial; nút BOOT (GPIO0) vẫn ngắt tất cả ≤ 0.1s.",CKA10-E3,CKA10 Sprint 2,Highest,4,Vương Đạt Kiến Phong,2026-12-12
+CKA10-17,Story,"Phát triển WebSocket real-time, API nhật ký phun thuốc & Push Notification","Xây dựng WebSocket đẩy dữ liệu cảm biến 1s/lần và khung hình/sự kiện AI; viết API lưu nhật ký phun thuốc/còi báo và tích hợp FCM (Firebase Cloud Messaging) gửi thông báo đẩy về Mobile.
+
+Definition of Done:
+- WebSocket stream ổn định độ trễ < 200ms; API gửi FCM notification thành công khi có cảnh báo.",CKA10-E4,CKA10 Sprint 2,High,4,Vương Đạt Kiến Phong,2026-12-15
+CKA10-18,Story,"Phát triển Web Dashboard (Biểu đồ, Camera Bounding-box, Điều khiển)","Hoàn thiện giao diện Web: biểu đồ real-time nhiệt độ, độ ẩm KK, ánh sáng, độ ẩm đất; khung hình camera hiển thị bounding-box sâu bệnh; bảng nút điều khiển thủ công Quạt/3 Bơm/Còi và chuyển Auto/Manual.
+
+Definition of Done:
+- Web Dashboard hiển thị biểu đồ 1s/lần, xem được stream AI bounding-box và gửi lệnh điều khiển về Backend.",CKA10-E5,CKA10 Sprint 2,Highest,5,Hoàng Bá Bảo Tân,2026-12-14
+CKA10-19,Task,Xây dựng giao diện Mobile App Flutter (Màn hình giám sát & lịch sử),"Code các màn hình Flutter: Trang chủ (chọn cây Ớt/Giá đỗ, thông số trực quan), Trang cảnh báo & lịch sử phun thuốc/còi báo.
+
+Definition of Done:
+- Mobile App kết nối được REST API lấy dữ liệu cảm biến và lịch sử sự kiện.",CKA10-E5,CKA10 Sprint 2,High,3,Hoàng Bá Bảo Tân,2026-12-15
+CKA10-20,Story,Tích hợp Pipeline AI + Fuzzy Logic kết nối trực tiếp Backend/ESP32-S3,"Viết service suy luận camera thời gian thực, đẩy bounding-box lên WebSocket, truyền kết quả qua Fuzzy Logic để tự động ra lệnh Bơm 1 (xịt đuổi), Bơm 2/3 (phun thuốc), Quạt hoặc Còi Buzzer (GPIO12).
+
+Definition of Done:
+- Độ trễ từ lúc AI phát hiện sâu/bệnh đến khi kích hoạt bơm/còi ≤ 2.0s; lưu log sự kiện vào DB.",CKA10-E6,CKA10 Sprint 2,Highest,5,Đỗ Huy Cường,2026-12-19
+CKA10-21,Task,Chống nhiễu phát hiện & Cơ chế khóa an toàn (Debounce/Cooldown) cho Bơm,"Bổ sung bộ lọc xác nhận nhiều khung hình liên tiếp (tránh kích hoạt giả) và thời gian nghỉ (cooldown) giữa các lần phun thuốc để đảm bảo tiết kiệm 65% dung dịch sinh học.
+
+Definition of Done:
+- Không kích hoạt bơm nhầm khi nhiễu 1 frame; chu kỳ phun có log kiểm soát liều lượng.",CKA10-E2,CKA10 Sprint 2,High,3,Đỗ Huy Cường,2026-12-22
+CKA10-22,Story,"Đồng bộ chế độ Auto/Manual, Loại cây (Ớt/Giá đỗ) & Safety Interlock","Đảm bảo đồng bộ trạng thái Auto/Manual và cây trồng giữa Backend, OLED SSD1306, Web và Mobile; xử lý ưu tiên lệnh ngắt khẩn cấp BOOT (GPIO0) khóa mọi lệnh từ xa khi đang dừng khẩn cấp.
+
+Definition of Done:
+- Chuyển chế độ trên Web/Mobile phản ánh lên OLED < 1s; trạng thái Emergency Stop được bảo toàn.",CKA10-E4,CKA10 Sprint 2,Highest,4,Vương Đạt Kiến Phong,2026-12-20
+CKA10-23,Story,Hoàn thiện Mobile App Flutter: Push Notification & Điều khiển bơm/còi từ xa,"Tích hợp FCM nhận thông báo đẩy tức thời khi phát hiện bệnh hoặc cảnh báo đỏ Cấp 3 (≥ 70%); thêm xác nhận an toàn khi kích hoạt Bơm 1–3, Quạt, Còi từ xa trên Flutter.
+
+Definition of Done:
+- Điện thoại nhận Push Notification < 3s khi có ổ dịch; bật/tắt bơm/còi từ app thành công.",CKA10-E5,CKA10 Sprint 2,Highest,5,Hoàng Bá Bảo Tân,2026-12-20
+CKA10-24,Task,Hoàn thiện trang Lịch sử phun thuốc/còi báo & Tối ưu UI Web/OLED,"Bổ sung bộ lọc theo ngày, loại cây (Ớt/Giá đỗ), cấp độ xử lý trên Web Dashboard; cập nhật hiển thị trạng thái Bơm 2, Bơm 3, Buzzer lên màn hình OLED.
+
+Definition of Done:
+- Tra cứu được lịch sử phun thuốc kèm ảnh chụp sự kiện; OLED hiển thị đủ 3 bơm, quạt, còi.",CKA10-E5,CKA10 Sprint 2,Medium,3,Hoàng Bá Bảo Tân,2026-12-22
+CKA10-25,Task,Sprint 2 Review & Kiểm tra tích hợp giữa kỳ với Mentor/GV,"Chạy demo luồng hoàn chỉnh trên mô hình phần cứng; rà soát bug còn tồn đọng để đưa vào Backlog Sprint 3.
+
+Definition of Done:
+- Hoàn thành demo Sprint 2; danh sách lỗi/tối ưu cho Sprint 3 được tạo trên Jira.",CKA10-E1,CKA10 Sprint 2,Medium,2,Cả nhóm (3 TV),2026-12-22
+CKA10-26,Story,Tối ưu hóa mô hình AI tại thiết bị biên (Edge AI Quantization INT8),"Chuyển đổi YOLOv8-nano sang định dạng INT8 ONNX/TFLite; hiệu chuẩn (calibration) để giảm dung lượng từ ~25.8MB xuống ~5.4MB và tốc độ suy luận < 35ms mà vẫn giữ mAP50 ≥ 88%.
+
+Definition of Done:
+- Model INT8 có dung lượng ~5.4MB, latency suy luận < 35ms, mAP50 ≥ 88%.",CKA10-E2,CKA10 Sprint 3,Highest,5,Đỗ Huy Cường,2026-12-26
+CKA10-27,Story,Bố trí vườn thử nghiệm thực tế: Cây ớt & Khay giá đỗ,"Lắp đặt béc phun Bơm 1, Bơm 2 vào chậu cây ớt; lắp béc Bơm 3, Quạt đối lưu vào buồng tối khay giá đỗ; cân chỉnh góc Camera và áp lực tia nước/sương.
+
+Definition of Done:
+- Hệ thống cơ khí, ống dẫn nước/thuốc không rò rỉ, tia phun phủ đúng tán lá ớt và khay giá đỗ.",CKA10-E6,CKA10 Sprint 3,Highest,3,Vương Đạt Kiến Phong,2026-12-26
+CKA10-28,Task,Tinh chỉnh độ ổn định hệ thống & Xử lý lỗi thực địa (Bug fixing),"Kiểm tra chạy liên tục (burn-in test), xử lý mất kết nối Serial/Wi-Fi tự động kết nối lại (auto-reconnect), chống treo watchdog trên ESP32-S3 và tối ưu truy vấn DB.
+
+Definition of Done:
+- Hệ thống chạy liên tục ≥ 4 giờ không treo, tự phục hồi khi rút/cắm lại USB hoặc mất mạng.",CKA10-E6,CKA10 Sprint 3,High,4,Vương Đạt Kiến Phong,2026-12-29
+CKA10-29,Story,Thực hiện 5 ca kiểm thử nghiệm thu T01–T05 & Lập báo cáo Test,"Chạy kiểm thử đo đạc thực tế đủ 5 ca: T01 (Cảm biến & OLED/Web/Mobile), T02 (Sâu bệnh ớt + Bơm 1/Bơm 2), T03 (Bệnh giá đỗ + Quạt/Bơm 3), T04 (Bùng phát ≥ 70% + Buzzer + Push), T05 (BOOT ≤ 0.1s & INT8 < 35ms).
+
+Definition of Done:
+- Cả 5 ca T01–T05 đạt Pass; có bảng số liệu đo thực tế (mAP, ms, giây phản ứng) kèm ảnh minh chứng.",CKA10-E6,CKA10 Sprint 3,Highest,5,Hoàng Bá Bảo Tân,2026-12-29
+CKA10-30,Task,Hoàn thiện phần AI/Fuzzy trong báo cáo & Đối chiếu hiệu năng FP32 vs INT8,"Viết chương AI & Fuzzy Logic, xuất biểu đồ so sánh dung lượng (25.8MB → 5.4MB), tốc độ suy luận (< 35ms), mAP50/Precision/Recall và mức tiết kiệm 65% dung dịch sinh học.
+
+Definition of Done:
+- Hoàn thành nội dung AI/Fuzzy và bảng số liệu benchmark trong file báo cáo tiểu luận.",CKA10-E1,CKA10 Sprint 3,High,3,Đỗ Huy Cường,2027-01-02
+CKA10-31,Task,"Hoàn thiện phần Phần cứng IoT, Backend & Đóng gói mã nguồn Git","Viết chương thiết kế phần cứng ESP32-S3, sơ đồ đấu nối, Backend API & DB; dọn dẹp code, viết hướng dẫn cài đặt (README.md) và đóng gói release v1.0.
+
+Definition of Done:
+- Repo Git sạch sẽ, có tag v1.0.0; chương IoT & Backend trong báo cáo hoàn chỉnh.",CKA10-E1,CKA10 Sprint 3,High,3,Vương Đạt Kiến Phong,2027-01-02
+CKA10-32,Task,Hoàn thiện phần Web/Mobile/Kiểm thử & Biên tập Video Demo,"Viết chương HMI OLED, Web Dashboard, Mobile App & Kết quả kiểm thử T01–T05; quay dựng video demo đầy đủ kịch bản trên cây ớt và giá đỗ (bao gồm xịt Cấp 1, phun Cấp 2, Buzzer Cấp 3 & ngắt BOOT).
+
+Definition of Done:
+- Video demo Full HD rõ nét (3–5 phút) minh họa đủ tính năng; hoàn tất phần giao diện & QA trong báo cáo.",CKA10-E1,CKA10 Sprint 3,Highest,4,Hoàng Bá Bảo Tân,2027-01-04
+CKA10-33,Story,"Tổng hợp Báo cáo Tiểu luận, Slide bảo vệ & Đóng Sprint 3 trên Jira","Rà soát định dạng toàn bộ báo cáo tiểu luận cuối kỳ, làm slide thuyết trình, chạy thử buổi bảo vệ (rehearsal), đóng toàn bộ issue & Sprint 3 trên Jira để xuất báo cáo tiến độ nộp GV/Mentor.
+
+Definition of Done:
+- Nộp trọn bộ: File báo cáo tiểu luận, Slide, Link Git/Jira và Video Demo đúng hạn 05/01/2027.",CKA10-E1,CKA10 Sprint 3,Highest,3,Cả nhóm (3 TV),2027-01-05

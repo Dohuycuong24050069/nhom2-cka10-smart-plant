@@ -1,0 +1,16 @@
+# YOLOv8 Dataset Config - Nhóm 2 (CK-A10)
+path: ../datasets/cka10_plants
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 8
+names:
+  0: bo_tri
+  1: rep_muoi
+  2: bo_phan_trang
+  3: sau_khoang
+  4: than_thu
+  5: dom_la_vi_khuan
+  6: nam_moc_trang
+  7: thoi_nhun

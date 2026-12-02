@@ -1,0 +1,53 @@
+# Python & AI
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+runs/
+weights/*.pt
+*.pt
+*.onnx
+*.tflite
+*.engine
+datasets/
+*.jpg
+*.jpeg
+*.png
+!docs/**/*.png
+
+# ESP32 / PlatformIO / Arduino
+.pio/
+.vscode/.browse.c_cpp.db*
+build/
+*.bin
+*.elf
+
+# Node / Web
+node_modules/
+dist/
+.next/
+.env
+.env.local
+
+# Flutter / Dart / Mobile
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+mobile_flutter/build/
+*.apk
+*.ipa
+
+# Database & Logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
