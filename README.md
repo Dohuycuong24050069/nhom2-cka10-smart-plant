@@ -46,14 +46,3 @@ nhom2-cka10-smart-plant/
 | **Còi Buzzer 5V** | `GPIO12` | Báo động tại vườn khi mật độ sâu hại `≥ 70%` (**Cấp 3**) |
 | **Nút BOOT** | `GPIO0` | Ngắt khẩn cấp cơ học (`ALL OFF ≤ 0.1s`) |
 
----
-
-## 4. Quy ước Git & Jira
-
-- **Nhánh chính:**
-  - `main`: Phiên bản ổn định dùng để demo/nộp bài.
-  - `dev`: Nhánh tích hợp chung của cả nhóm.
-- **Nhánh tính năng:** `feat/<IssueKey>-<mo-ta-ngan>` (VD: `feat/CKA10-14-train-yolov8`).
-- **Nhánh sửa lỗi:** `fix/<IssueKey>-<mo-ta-ngan>` (VD: `fix/CKA10-28-serial-reconnect`).
-- **Commit message:** `[<IssueKey>] <Nội dung ngắn gọn>` (VD: `[CKA10-10] Doc AHT20 va BH1750 chu ky 1s`).
-- **Pull Request:** Merge từ `feat/...` vào `dev`, gắn link Jira Issue và đính kèm ảnh/log test trước khi kéo thẻ sang `Done`.
