@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGarden CK-A10 | HMI Điều Khiển & Giám Sát</title>
+  <style>
+    :root {
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #dcfce7;
+      --text: #14532d;
+      --muted: #64748b;
+      --green: #16a34a;
+      --blue: #15803d;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7e22ce;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f8fafc 100%);
+      color: var(--text);
+      padding: 20px;
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Login */
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .login-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .login-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--blue); }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.2px; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .badge.offline { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge.uart { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge.alloff { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    select, button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--blue); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button.primary { background: #16a34a; border-color: #16a34a; color: #ffffff; font-weight: 600; }
+    button.success { background: #16a34a; border-color: #16a34a; color: #ffffff; font-weight: 600; }
+    button.warn { background: #d97706; border-color: #d97706; color: #ffffff; font-weight: 600; }
+    button.purple { background: #7e22ce; border-color: #9333ea; color: #ffffff; font-weight: 600; }
+    button.danger { background: #dc2626; border-color: #ef4444; color: #ffffff; font-weight: 700; }
+
+    /* Sensor Grid */
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .sensors-grid { grid-template-columns: repeat(2, 1fr); } }
+    .s-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s-lbl { font-size: 0.82rem; color: var(--muted); }
+    .s-val { font-size: 1.85rem; font-weight: 700; }
+    .s-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* Main Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cam-wrap {
+      background: #020617;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cam-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Control Blocks */
+    .ctrl-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    input[type="range"] { flex: 1; accent-color: var(--blue); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+    .table-wrap { max-height: 250px; overflow-y: auto; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginView" class="login-box">
+    <h2>Đăng nhập SmartGarden</h2>
+    <p>Hệ thống HMI Điều khiển &amp; Giám sát SmartGarden</p>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <input id="loginUser" class="input" type="text" placeholder="Tài khoản (nongdan1 / nguoivanhanh / nguoixem)" value="nongdan1" />
+      <input id="loginPass" class="input" type="password" placeholder="Mật khẩu (mặc định: 123456)"
+             onkeydown="if(event.key==='Enter') doLogin()" />
+      <button class="primary" onclick="doLogin()" style="padding:11px; font-size:0.95rem;">Đăng nhập</button>
+      <div id="loginErr" style="font-size:0.83rem; color:var(--red); min-height:18px;"></div>
+    </div>
+  </div>
+
+  <!-- MAIN HMI -->
+  <div id="appView" style="display:none;">
+    <header>
+      <div class="brand">
+        <h1>SmartGarden HMI</h1>
+        <span id="modeBadge" class="badge offline">OFFLINE</span>
+        <span id="rxInfo" style="font-size:0.8rem; color:var(--muted);">Chưa kết nối</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span class="badge offline" style="padding:7px 12px; font-size:0.83rem;">Cây Ớt (Capsicum)</span>
+        <div id="comControls" style="display:inline-flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="portSelect"><option value="">-- Cổng COM --</option></select>
+          <button onclick="refreshPorts()">Làm mới</button>
+          <button id="btnConnect" class="primary" onclick="toggleConnect()">Kết nối</button>
+        </div>
+        <div id="userBadge" style="display:inline-flex; align-items:center; gap:7px; padding:5px 11px; border-radius:999px; background:#f0fdf4; border:1px solid #bbf7d0; font-size:0.82rem; color:#14532d; font-weight:600;">
+          <span>👤</span>
+          <span id="userFullName">Người dùng</span>
+          <span id="userRoleTag" style="padding:2px 7px; border-radius:999px; font-size:0.71rem; font-weight:700; background:#16a34a; color:#fff;">ADMIN</span>
+        </div>
+        <button class="danger" onclick="doLogout()">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- 4 THÔNG SỐ MÔI TRƯỜNG -->
+    <section class="sensors-grid">
+      <div class="s-card">
+        <div class="s-lbl">Nhiệt độ (AHT20)</div>
+        <div class="s-val" style="color:var(--amber)"><span id="temp">0.0</span> °C</div>
+        <div class="s-sub">Ngưỡng tối ưu: 24–32 °C</div>
+      </div>
+      <div class="s-card">
+        <div class="s-lbl">Độ ẩm không khí</div>
+        <div class="s-val" style="color:var(--blue)"><span id="humid">0.0</span> %</div>
+        <div class="s-sub">Quạt bật khi &gt; 80%</div>
+      </div>
+      <div class="s-card">
+        <div class="s-lbl">Ánh sáng (BH1750)</div>
+        <div class="s-val" style="color:#fde047"><span id="lux">0</span> lx</div>
+        <div class="s-sub">Cường độ tại tán lá</div>
+      </div>
+      <div class="s-card">
+        <div class="s-lbl">Độ ẩm đất (GPIO7 • MH1)</div>
+        <div class="s-val" style="color:var(--green)"><span id="soilPct">0</span> %</div>
+        <div class="s-sub">ADC: <span id="soilAdc">0</span></div>
+      </div>
+    </section>
+
+    <!-- CAMERA + BẢNG NÚT ĐIỀU KHIỂN -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Camera Giám Sát Trực Tiếp</span>
+          <select id="camIndexSelect" onchange="selectCamera(this.value)" style="padding:4px 8px; font-size:0.78rem;">
+            <option value="0">Camera 0 (Mặc định)</option>
+            <option value="1">Camera 1 (USB ngoài)</option>
+            <option value="2">Camera 2</option>
+          </select>
+        </div>
+        <div class="cam-wrap">
+          <img id="camImg" src="/api/video_feed" alt="Camera Stream" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:10px; padding:8px 12px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; font-size:0.82rem;">
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="display:inline-block; width:14px; height:14px; border:2.5px solid #22c55e; border-radius:3px;"></span>
+            <span><strong>Khung xanh lá:</strong> Lá ớt khỏe (<strong id="cntHealthy">0</strong>)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="display:inline-block; width:14px; height:14px; border:2.5px solid #f97316; border-radius:3px;"></span>
+            <span><strong>Khung cam:</strong> Quả ớt đỏ (<strong id="cntRedChili">0</strong>)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="display:inline-block; width:14px; height:14px; border:2.5px solid #06b6d4; border-radius:3px;"></span>
+            <span><strong>Khung xanh ngọc:</strong> Quả ớt xanh (<strong id="cntGreenChili">0</strong>)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="display:inline-block; width:14px; height:14px; border:2.5px solid #eab308; border-radius:3px;"></span>
+            <span><strong>Khung vàng:</strong> Sâu bọ / Bọ rùa (<strong id="cntPest">0</strong>)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span style="display:inline-block; width:14px; height:14px; border:2.5px solid #ef4444; border-radius:3px;"></span>
+            <span><strong>Khung đỏ:</strong> Lá ớt bệnh (<strong id="cntDisease">0</strong>)</span>
+          </div>
+        </div>
+
+        <!-- THÔNG BÁO ĐẨY APP MOBILE / FRONTEND LEO THANG -->
+        <div id="alertCard" style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; font-size:0.82rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>Chuỗi thông báo leo thang (0p → 3p → 5p → 10p):</strong>
+            <span id="alertStateBadge" class="badge">Đang chờ (IDLE)</span>
+          </div>
+          <div id="alertPreview" style="margin-top:6px; color:var(--muted);">Chưa có cảnh báo. Xác nhận 8s liên tục để tránh báo giả; rời khung 10-20s sẽ giữ nguyên sự kiện (Cooldown 2.5p).</div>
+          <div id="alertActionBtns" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+            <button onclick="ackAlert('ack', 3)" style="padding:4px 9px; font-size:0.75rem;">Đã tiếp nhận (3p)</button>
+            <button onclick="ackAlert('snooze_5m', 5)" style="padding:4px 9px; font-size:0.75rem;">Tắt nhắc 5p</button>
+            <button onclick="ackAlert('snooze_10m', 10)" style="padding:4px 9px; font-size:0.75rem;">Tắt nhắc 10p</button>
+            <button class="success" onclick="ackAlert('resolved')" style="padding:4px 9px; font-size:0.75rem;">Đã xử lý</button>
+            <button onclick="simAlert(1)" style="padding:4px 8px; font-size:0.74rem;" title="Thử thông báo Lần 1 (0p)">Test L1</button>
+            <button onclick="simAlert(2)" style="padding:4px 8px; font-size:0.74rem;" title="Thử thông báo Lần 2 (3p)">Test L2</button>
+            <button class="danger" onclick="simAlert(3)" style="padding:4px 8px; font-size:0.74rem;" title="Thử cảnh báo Lần 3 (5p Khẩn cấp)">Test L3</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="controlCard" class="card">
+        <div class="card-title">
+          <span>Điều Khiển Thiết Bị &amp; An Toàn</span>
+          <span id="statusMsg" style="font-size:0.78rem; color:var(--amber); font-weight:500;"></span>
+        </div>
+        <div id="roleNoticeBanner" style="display:none; margin-bottom:10px; padding:8px 12px; border-radius:8px; background:#f1f5f9; border:1px solid #cbd5e1; color:#475569; font-size:0.82rem; font-weight:600;"></div>
+
+        <!-- CHẾ ĐỘ & DỪNG KHẨN CẤP -->
+        <div class="ctrl-block" style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+          <div class="btn-row">
+            <button id="btnModeManual" class="success" onclick="sendCmd('MANUAL')" title="Chủ động bấm bật/tắt từng thiết bị (Khuyên dùng)">Điều khiển bằng tay</button>
+            <button id="btnModeAuto" onclick="confirmAutoSoilMode()" title="Tự động bật Máy bơm tưới nước khi đất khô (<= 35%)">Tự động tưới theo đất</button>
+          </div>
+          <div class="btn-row" style="align-items:center;">
+            <select id="buzzerModeSel" onchange="onBuzzerModeChange(this.value)" title="Chọn kiểu âm thanh phù hợp với loại còi trên mạch" style="padding:6px 8px; font-size:0.78rem;">
+              <option value="SIREN">Âm thanh còi: Chuẩn lớn</option>
+              <option value="DC">Còi kêu liên tục (Active)</option>
+              <option value="PIEZO">Còi tần số cao (Piezo)</option>
+            </select>
+            <button id="btnBuzzer" class="warn" onclick="toggleBuzzer()" title="Bật hoặc tắt còi báo động">Bật Còi Báo Động</button>
+            <button id="btnWebSiren" onclick="toggleWebSirenMute()" title="Phát thêm tiếng còi báo động qua loa máy tính" style="padding:6px 10px; font-size:0.78rem;">🔊 Loa Web: BẬT</button>
+            <button class="danger" onclick="sendCmd('ALL_OFF')">DỪNG KHẨN CẤP (Tắt tất cả)</button>
+          </div>
+        </div>
+
+        <!-- 4 CARD BẬT/TẮT THIẾT BỊ -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <!-- Máy bơm phun thuốc 1 -->
+          <div class="ctrl-block" style="margin:0;">
+            <div class="ctrl-head">
+              <div>
+                <div>Máy Bơm Phun Thuốc 1</div>
+                <div style="font-size:0.73rem; color:var(--muted); font-weight:400;">Xịt thuốc diệt sâu bọ • Cổng 11</div>
+              </div>
+              <span id="stPump2" class="badge">Đang tắt</span>
+            </div>
+            <div class="slider-row" style="margin:8px 0 6px;">
+              <span style="font-size:0.76rem; color:var(--muted);">Tốc độ:</span>
+              <input id="slPump2" type="range" min="0" max="255" value="255"
+                     oninput="onSpeedInput('pump2', this.value)"
+                     onchange="onSpeedCommit('pump2', 'PUMP2', this.value)" />
+              <span id="lblPump2" style="font-size:0.78rem; font-weight:700; min-width:68px; text-align:right;">255 (100%)</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:4px;">
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump2','PUMP2',128)">50%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump2','PUMP2',191)">75%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump2','PUMP2',255)">100%</button>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="success" style="padding:6px 10px;" onclick="turnMotorOn('pump2', 'PUMP2')">Bật Bơm 1</button>
+                <button class="danger" style="padding:6px 10px;" onclick="turnMotorOff('pump2', 'PUMP2')">Tắt</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Máy bơm phun thuốc 2 -->
+          <div class="ctrl-block" style="margin:0;">
+            <div class="ctrl-head">
+              <div>
+                <div>Máy Bơm Phun Thuốc 2</div>
+                <div style="font-size:0.73rem; color:var(--muted); font-weight:400;">Xịt thuốc trị lá ớt bệnh • Cổng 47</div>
+              </div>
+              <span id="stPump3" class="badge">Đang tắt</span>
+            </div>
+            <div class="slider-row" style="margin:8px 0 6px;">
+              <span style="font-size:0.76rem; color:var(--muted);">Tốc độ:</span>
+              <input id="slPump3" type="range" min="0" max="255" value="255"
+                     oninput="onSpeedInput('pump3', this.value)"
+                     onchange="onSpeedCommit('pump3', 'PUMP3', this.value)" />
+              <span id="lblPump3" style="font-size:0.78rem; font-weight:700; min-width:68px; text-align:right;">255 (100%)</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:4px;">
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump3','PUMP3',128)">50%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump3','PUMP3',191)">75%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump3','PUMP3',255)">100%</button>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="success" style="padding:6px 10px;" onclick="turnMotorOn('pump3', 'PUMP3')">Bật Bơm 2</button>
+                <button class="danger" style="padding:6px 10px;" onclick="turnMotorOff('pump3', 'PUMP3')">Tắt</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Máy bơm tưới nước -->
+          <div class="ctrl-block" style="margin:0;">
+            <div class="ctrl-head">
+              <div>
+                <div>Máy Bơm Tưới Nước</div>
+                <div style="font-size:0.73rem; color:var(--muted); font-weight:400;">Tưới nước giữ ẩm gốc cây • Cổng 4</div>
+              </div>
+              <span id="stPump1" class="badge">Đang tắt</span>
+            </div>
+            <div class="slider-row" style="margin:8px 0 6px;">
+              <span style="font-size:0.76rem; color:var(--muted);">Tốc độ:</span>
+              <input id="slPump1" type="range" min="0" max="255" value="255"
+                     oninput="onSpeedInput('pump1', this.value)"
+                     onchange="onSpeedCommit('pump1', 'PUMP', this.value)" />
+              <span id="lblPump1" style="font-size:0.78rem; font-weight:700; min-width:68px; text-align:right;">255 (100%)</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:4px;">
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump1','PUMP',128)">50%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump1','PUMP',191)">75%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('pump1','PUMP',255)">100%</button>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="success" style="padding:6px 10px;" onclick="turnMotorOn('pump1', 'PUMP')">Bật Tưới Nước</button>
+                <button class="danger" style="padding:6px 10px;" onclick="turnMotorOff('pump1', 'PUMP')">Tắt</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quạt làm mát -->
+          <div class="ctrl-block" style="margin:0;">
+            <div class="ctrl-head">
+              <div>
+                <div>Quạt Làm Mát &amp; Thông Gió</div>
+                <div style="font-size:0.73rem; color:var(--muted); font-weight:400;">Giảm nhiệt &amp; hút ẩm vườn • Cổng 17</div>
+              </div>
+              <span id="stFan" class="badge">Đang tắt</span>
+            </div>
+            <div class="slider-row" style="margin:8px 0 6px;">
+              <span style="font-size:0.76rem; color:var(--muted);">Tốc độ:</span>
+              <input id="slFan" type="range" min="0" max="255" value="255"
+                     oninput="onSpeedInput('fan', this.value)"
+                     onchange="onSpeedCommit('fan', 'FAN', this.value)" />
+              <span id="lblFan" style="font-size:0.78rem; font-weight:700; min-width:68px; text-align:right;">255 (100%)</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; gap:4px;">
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('fan','FAN',128)">50%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('fan','FAN',191)">75%</button>
+                <button style="padding:4px 7px; font-size:0.74rem;" onclick="setPresetSpeed('fan','FAN',255)">100%</button>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <button class="success" style="padding:6px 10px;" onclick="turnMotorOn('fan', 'FAN')">Bật Quạt</button>
+                <button class="danger" style="padding:6px 10px;" onclick="turnMotorOff('fan', 'FAN')">Tắt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CẤU HÌNH XỬ LÝ KHI AI THẤY SÂU BỌ (CHỈ DÙNG PHUN THUỐC - KHÔNG BƠM NƯỚC) -->
+        <div id="pestConfigBlock" class="ctrl-block" style="margin-top:10px; background:#f0fdf4; border:1px solid #bbf7d0;">
+          <div class="ctrl-head" style="margin-bottom:8px;">
+            <div>
+              <div style="color:#15803d; font-weight:700;">Cấu Hình Khi AI Thấy Sâu Bọ (Chỉ Phun Thuốc • Không Bơm Nước)</div>
+              <div id="pestCfgDesc" style="font-size:0.74rem; color:var(--muted); font-weight:400;">
+                Mặc định TẮT khi mở Web để không tự xịt trong phòng Lab. Khi BẬT: thấy sâu bọ sẽ xịt thuốc rồi tự ngắt.
+              </div>
+            </div>
+            <button id="btnToggleAutoSpray" onclick="toggleAutoPestSpray()" style="padding:6px 12px; font-weight:700;">
+              Tự phun AI: TẮT
+            </button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.5fr 0.8fr 0.8fr; gap:8px; align-items:end;">
+            <div>
+              <label style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:3px;">Máy bơm dùng để xịt sâu bọ:</label>
+              <select id="selPestPump" onchange="savePestConfig()" style="width:100%; padding:6px 8px; font-size:0.8rem;">
+                <option value="AUTO_BY_CLASS">Tự chọn theo bệnh (Sâu bọ → Bơm 1 | Lá bệnh → Bơm 2)</option>
+                <option value="PUMP2">Máy Bơm 1 (Phun thuốc 1 - Chân 11)</option>
+                <option value="PUMP3">Máy Bơm 2 (Phun thuốc 2 - Chân 47)</option>
+                <option value="BOTH">Cả 2 Máy Bơm Phun Thuốc (1 &amp; 2)</option>
+                <option value="BY_LEVEL">Theo mật độ (Nhẹ: Bơm 1 | Nặng: Bơm 1+2)</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:3px;">Tốc độ phun (80–255):</label>
+              <input id="inpPestPwm" type="number" min="80" max="255" value="220" onchange="savePestConfig()"
+                     style="width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:8px; font-size:0.82rem;" />
+            </div>
+            <div>
+              <label style="display:block; font-size:0.74rem; color:var(--muted); margin-bottom:3px;">Thời gian xịt tự tắt (giây):</label>
+              <input id="inpPestDur" type="number" min="1" max="60" value="5" onchange="savePestConfig()"
+                     style="width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:8px; font-size:0.82rem;" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-top:8px;">
+            <label style="display:flex; align-items:center; gap:6px; font-size:0.78rem; cursor:pointer;">
+              <input id="chkPestAlarm" type="checkbox" checked onchange="savePestConfig()" />
+              <span>Kèm bật Còi báo động khi sâu bọ dày đặc (&ge; 70%)</span>
+            </label>
+            <div style="display:flex; gap:6px;">
+              <button onclick="savePestConfig()" style="padding:5px 10px; font-size:0.76rem;">Lưu cấu hình</button>
+              <button class="primary" onclick="testPestSprayNow()" style="padding:5px 10px; font-size:0.76rem;">Xịt thuốc thử ngay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LỊCH SỬ BẤM NÚT & LỊCH SỬ CẢM BIẾN -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Lịch sử bật / tắt thiết bị (MySQL)</span>
+          <button onclick="loadHistory()">Tải lại</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời gian</th><th>Người / Nguồn thực hiện</th><th>Hành động</th></tr></thead>
+            <tbody id="actionTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Lịch sử cảm biến môi trường (MySQL)</span>
+          <button onclick="loadHistory()">Tải lại</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời gian</th><th>Nhiệt</th><th>Ẩm KK</th><th>Lux</th><th>Đất %</th></tr></thead>
+            <tbody id="sensorTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function doLogin() {
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const errEl = document.getElementById('loginErr');
+      errEl.textContent = '';
+      const res = await fetch('/api/auth/login', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const d = await res.json();
+      if (!d.ok) {
+        errEl.textContent = d.message || 'Đăng nhập thất bại';
+        return;
+      }
+      localStorage.setItem('sg_token', d.token);
+      if (d.user) localStorage.setItem('sg_user', JSON.stringify(d.user));
+      showApp();
+    }
+
+    function doLogout() {
+      const tok = localStorage.getItem('sg_token') || '';
+      fetch('/api/auth/logout?token=' + encodeURIComponent(tok), { method: 'POST' });
+      localStorage.removeItem('sg_token');
+      localStorage.removeItem('sg_user');
+      document.getElementById('appView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'block';
+    }
+
+    function renderUserBadge() {
+      const nameEl = document.getElementById('userFullName');
+      const roleEl = document.getElementById('userRoleTag');
+      if (!nameEl || !roleEl) return;
+      let u = null;
+      try { u = JSON.parse(localStorage.getItem('sg_user') || 'null'); } catch (e) {}
+      const name = (u && (u.full_name || u.username)) ? (u.full_name || u.username) : 'Chưa đăng nhập lại';
+      const role = (u && u.role) ? String(u.role).toUpperCase() : 'USER';
+      const roleLabel = role === 'ADMIN' ? 'ADMIN' : (role === 'USER' ? 'Vận hành (USER)' : 'Chỉ xem (VIEWER)');
+      const roleBg = role === 'ADMIN' ? '#16a34a' : (role === 'USER' ? '#0284c7' : '#64748b');
+      nameEl.textContent = name;
+      roleEl.textContent = roleLabel;
+      roleEl.style.background = roleBg;
+      applyRolePermissions(role);
+    }
+
+    function setSectionDisabled(el, disabled) {
+      if (!el) return;
+      el.querySelectorAll('button, input, select').forEach(ctrl => {
+        ctrl.disabled = disabled;
+        ctrl.style.cursor = disabled ? 'not-allowed' : '';
+      });
+      el.style.opacity = disabled ? '0.52' : '1';
+      el.style.pointerEvents = disabled ? 'none' : '';
+    }
+
+    function applyRolePermissions(role) {
+      const isAdmin = role === 'ADMIN';
+      const isUser = role === 'USER';
+      const isViewer = !isAdmin && !isUser;
+
+      const comCtrl = document.getElementById('comControls');
+      const camSel = document.getElementById('camIndexSelect');
+      const ctrlCard = document.getElementById('controlCard');
+      const pestBlk = document.getElementById('pestConfigBlock');
+      const alertBtns = document.getElementById('alertActionBtns');
+      const banner = document.getElementById('roleNoticeBanner');
+
+      // 1. Cong COM & Chon Camera: chi ADMIN duoc chinh
+      if (comCtrl) comCtrl.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (camSel) camSel.style.display = isAdmin ? '' : 'none';
+
+      // 2. Bang dieu khien thiet bi & Canh bao:
+      //    - VIEWER: khoa toan bo nut bat/tat thiet bi, cau hinh AI va nut canh bao
+      //    - USER (Nguoi van hanh): duoc bat/tat bom/quat/coi + xac nhan canh bao, khoa khung Cau hinh AI
+      //    - ADMIN: mo toan quyen
+      if (ctrlCard) {
+        setSectionDisabled(ctrlCard, isViewer);
+      }
+      if (pestBlk) {
+        setSectionDisabled(pestBlk, !isAdmin);
+      }
+      if (alertBtns) {
+        alertBtns.style.display = isViewer ? 'none' : 'flex';
+      }
+      if (banner) {
+        if (isViewer) {
+          banner.style.display = 'block';
+          banner.textContent = '🔒 Chế độ Chỉ xem (VIEWER): Bạn chỉ được xem cảm biến, Camera AI và lịch sử — không thể điều khiển thiết bị.';
+        } else if (isUser) {
+          banner.style.display = 'block';
+          banner.textContent = '🛠️ Chế độ Người vận hành (USER): Bạn được bật/tắt bơm, quạt, còi và xem lịch sử. Phần Cấu hình AI & Cổng COM chỉ dành cho ADMIN.';
+        } else {
+          banner.style.display = 'none';
+        }
+      }
+    }
+
+    function showApp() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+      renderUserBadge();
+    }
+
+    if (localStorage.getItem('sg_token')) showApp();
+
+    let isSerialConnected = false;
+    let activeSerialPort = '';
+    let state = { fan: false, pump1: false, pump2: false, pump3: false, buzzer: false };
+    let targetPwm = { fan: 255, pump1: 255, pump2: 255, pump3: 255 };
+    let dragging = { fan: false, pump1: false, pump2: false, pump3: false };
+
+    const uiMap = {
+      pump1: { sl: 'slPump1', lbl: 'lblPump1', st: 'stPump1' },
+      pump2: { sl: 'slPump2', lbl: 'lblPump2', st: 'stPump2' },
+      pump3: { sl: 'slPump3', lbl: 'lblPump3', st: 'stPump3' },
+      fan:   { sl: 'slFan',   lbl: 'lblFan',   st: 'stFan'   }
+    };
+
+    Object.keys(uiMap).forEach(k => {
+      const el = document.getElementById(uiMap[k].sl);
+      if (el) {
+        el.addEventListener('pointerdown', () => dragging[k] = true);
+        el.addEventListener('pointerup', () => dragging[k] = false);
+      }
+    });
+
+    function formatPwm(v) {
+      const n = Math.max(0, Math.min(255, Number(v) || 0));
+      const pct = Math.round((n / 255) * 100);
+      return `${n} (${pct}%)`;
+    }
+
+    function onSpeedInput(key, val) {
+      const n = Math.max(0, Math.min(255, Number(val) || 0));
+      if (n > 0) targetPwm[key] = n;
+      document.getElementById(uiMap[key].lbl).textContent = formatPwm(n);
+    }
+
+    function onSpeedCommit(key, prefix, val) {
+      dragging[key] = false;
+      const n = Math.max(0, Math.min(255, Number(val) || 0));
+      if (n > 0) targetPwm[key] = n;
+      document.getElementById(uiMap[key].lbl).textContent = formatPwm(n);
+      // Kéo thanh trượt sẽ gửi thẳng tốc độ PWM xuống ESP32-S3 ngay lập tức
+      sendCmd(`${prefix}:${n}`);
+    }
+
+    function setPresetSpeed(key, prefix, pwm) {
+      targetPwm[key] = pwm;
+      document.getElementById(uiMap[key].sl).value = pwm;
+      document.getElementById(uiMap[key].lbl).textContent = formatPwm(pwm);
+      sendCmd(`${prefix}:${pwm}`);
+    }
+
+    function turnMotorOn(key, prefix) {
+      let pwm = Number(document.getElementById(uiMap[key].sl).value) || targetPwm[key] || 220;
+      if (pwm <= 0) {
+        pwm = targetPwm[key] > 0 ? targetPwm[key] : 220;
+        document.getElementById(uiMap[key].sl).value = pwm;
+        document.getElementById(uiMap[key].lbl).textContent = formatPwm(pwm);
+      }
+      sendCmd(`${prefix}:${pwm}`);
+    }
+
+    function turnMotorOff(key, prefix) {
+      sendCmd(`${prefix}:0`);
+    }
+
+    async function refreshPorts() {
+      const res = await fetch('/api/ports');
+      const data = await res.json();
+      const sel = document.getElementById('portSelect');
+      const prev = sel.value;
+      const ports = data.ports || [];
+      sel.innerHTML = '<option value="">-- Cổng COM --</option>';
+      ports.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.device;
+        opt.textContent = `${p.device} (${p.description})`;
+        sel.appendChild(opt);
+      });
+      if (activeSerialPort && ports.some(p => p.device === activeSerialPort)) {
+        sel.value = activeSerialPort;
+      } else if (prev && ports.some(p => p.device === prev)) {
+        sel.value = prev;
+      } else if (ports.length === 1) {
+        sel.value = ports[0].device;
+      }
+    }
+
+    async function toggleConnect() {
+      const msgEl = document.getElementById('statusMsg');
+      if (isSerialConnected) {
+        const res = await fetch('/api/disconnect', { method: 'POST' });
+        const d = await res.json();
+        msgEl.textContent = d.message || 'Đã ngắt kết nối COM';
+        return;
+      }
+      await refreshPorts();
+      const port = document.getElementById('portSelect').value;
+      if (!port) return alert('Không tìm thấy cổng COM nào! Kiểm tra dây cáp USB.');
+      const res = await fetch('/api/connect', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ port })
+      });
+      const d = await res.json();
+      msgEl.textContent = d.message || '';
+    }
+
+    async function sendCmd(cmd) {
+      const res = await fetch('/api/command', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cmd })
+      });
+      const d = await res.json();
+      document.getElementById('statusMsg').textContent = d.message || '';
+      loadHistory();
+    }
+
+    // Còi báo động công suất lớn qua Loa máy tính (Web Audio API) đồng bộ với Còi phần cứng
+    let webAudioCtx = null;
+    let webSirenTimer = null;
+    let webSirenOsc = null;
+    let webSirenGain = null;
+    let webSirenEnabled = true;
+    let webSirenActive = false;
+
+    function unlockWebAudio() {
+      if (!webAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) webAudioCtx = new AC();
+      }
+      if (webAudioCtx && webAudioCtx.state === 'suspended') {
+        webAudioCtx.resume();
+      }
+    }
+
+    function startWebSiren() {
+      if (!webSirenEnabled || webSirenActive) return;
+      unlockWebAudio();
+      if (!webAudioCtx) return;
+      webSirenActive = true;
+      webSirenOsc = webAudioCtx.createOscillator();
+      webSirenGain = webAudioCtx.createGain();
+      webSirenOsc.type = 'square';
+      webSirenOsc.frequency.setValueAtTime(960, webAudioCtx.currentTime);
+      webSirenGain.gain.setValueAtTime(0.35, webAudioCtx.currentTime);
+      webSirenOsc.connect(webSirenGain);
+      webSirenGain.connect(webAudioCtx.destination);
+      webSirenOsc.start();
+      let high = false;
+      webSirenTimer = setInterval(() => {
+        if (!webSirenOsc || !webAudioCtx) return;
+        high = !high;
+        webSirenOsc.frequency.setValueAtTime(high ? 1320 : 960, webAudioCtx.currentTime);
+      }, 280);
+    }
+
+    function stopWebSiren() {
+      webSirenActive = false;
+      if (webSirenTimer) { clearInterval(webSirenTimer); webSirenTimer = null; }
+      if (webSirenOsc) {
+        try { webSirenOsc.stop(); webSirenOsc.disconnect(); } catch (e) {}
+        webSirenOsc = null;
+      }
+      if (webSirenGain) {
+        try { webSirenGain.disconnect(); } catch (e) {}
+        webSirenGain = null;
+      }
+    }
+
+    function toggleWebSirenMute() {
+      unlockWebAudio();
+      webSirenEnabled = !webSirenEnabled;
+      document.getElementById('btnWebSiren').textContent = webSirenEnabled ? '🔊 Loa Web: BẬT' : '🔇 Loa Web: TẮT';
+      if (!webSirenEnabled) stopWebSiren();
+      else if (state.buzzer) startWebSiren();
+    }
+
+    function toggleBuzzer() {
+      unlockWebAudio();
+      if (state.buzzer) {
+        stopWebSiren();
+        sendCmd('BUZZER:0');
+      } else {
+        const mode = document.getElementById('buzzerModeSel').value || 'SIREN';
+        startWebSiren();
+        sendCmd('BUZZER:' + mode);
+      }
+    }
+
+    function onBuzzerModeChange(mode) {
+      unlockWebAudio();
+      if (state.buzzer) {
+        sendCmd('BUZZER:' + mode);
+      }
+    }
+
+
+    async function selectCamera(idx) {
+      await fetch('/api/camera/select', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ index: Number(idx) })
+      });
+      document.getElementById('camImg').src = '/api/video_feed?t=' + Date.now();
+    }
+
+    async function connectCameraSource() {
+      const src = document.getElementById('camUrlInput').value.trim();
+      if (!src) return alert('Nhập URL camera hoặc số 0, 1!');
+      await fetch('/api/camera/source', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ source: src })
+      });
+      document.getElementById('camImg').src = '/api/video_feed?t=' + Date.now();
+    }
+
+    let pestCfgLoaded = false;
+    let autoSprayEnabled = false;
+
+    function confirmAutoSoilMode() {
+      sendCmd('AUTO');
+    }
+
+    function renderPestConfigUI(cfg) {
+      if (!cfg) return;
+      autoSprayEnabled = !!cfg.auto_spray_enabled;
+      const btn = document.getElementById('btnToggleAutoSpray');
+      if (btn) {
+        btn.textContent = autoSprayEnabled ? 'Tự phun AI: ĐANG BẬT' : 'Tự phun AI: TẮT';
+        btn.className = autoSprayEnabled ? 'success' : '';
+      }
+      if (!pestCfgLoaded) {
+        pestCfgLoaded = true;
+        if (cfg.spray_target) document.getElementById('selPestPump').value = cfg.spray_target;
+        if (cfg.spray_pwm) document.getElementById('inpPestPwm').value = cfg.spray_pwm;
+        if (cfg.spray_duration_sec) document.getElementById('inpPestDur').value = cfg.spray_duration_sec;
+        if (cfg.alarm_on_high_pest !== undefined) document.getElementById('chkPestAlarm').checked = !!cfg.alarm_on_high_pest;
+      }
+    }
+
+    async function loadPestConfig() {
+      try {
+        const res = await fetch('/api/ai/pest-config');
+        const d = await res.json();
+        if (d.config) {
+          pestCfgLoaded = false;
+          renderPestConfigUI(d.config);
+        }
+      } catch (e) {}
+    }
+
+    async function savePestConfig(overrideAuto) {
+      const payload = {
+        auto_spray_enabled: overrideAuto !== undefined ? overrideAuto : autoSprayEnabled,
+        spray_target: document.getElementById('selPestPump').value,
+        spray_pwm: Number(document.getElementById('inpPestPwm').value) || 220,
+        spray_duration_sec: Number(document.getElementById('inpPestDur').value) || 5,
+        alarm_on_high_pest: document.getElementById('chkPestAlarm').checked
+      };
+      const res = await fetch('/api/ai/pest-config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const d = await res.json();
+      if (d.config) {
+        pestCfgLoaded = false;
+        renderPestConfigUI(d.config);
+      }
+      document.getElementById('statusMsg').textContent = d.message || 'Đã lưu cấu hình phun thuốc';
+    }
+
+    function toggleAutoPestSpray() {
+      savePestConfig(!autoSprayEnabled);
+    }
+
+    async function testPestSprayNow() {
+      await savePestConfig();
+      const res = await fetch('/api/ai/pest-spray-test', { method: 'POST' });
+      const d = await res.json();
+      document.getElementById('statusMsg').textContent = d.message || 'Đã kích hoạt phun thuốc thử';
+      loadHistory();
+    }
+
+    async function loadHistory() {
+      const [actRes, senRes] = await Promise.all([
+        fetch('/api/history/actions?limit=20'),
+        fetch('/api/history/sensors?limit=20')
+      ]);
+      const actData = await actRes.json();
+      const senData = await senRes.json();
+
+      document.getElementById('actionTableBody').innerHTML = (actData.items || []).map(x =>
+        `<tr><td>${(x.created_at || '').slice(11)}</td><td>${x.source}</td><td><span class="pill">${x.command}</span></td></tr>`
+      ).join('');
+
+      document.getElementById('sensorTableBody').innerHTML = (senData.items || []).map(x =>
+        `<tr><td>${(x.created_at || '').slice(11)}</td><td>${x.temp}°C</td><td>${x.humid}%</td><td>${x.lux}</td><td>${x.soil_pct}%</td></tr>`
+      ).join('');
+    }
+
+    async function ackAlert(action, snoozeMin) {
+      const body = snoozeMin ? { action, snooze_minutes: snoozeMin } : { action };
+      const res = await fetch('/api/alerts/acknowledge', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const d = await res.json();
+      document.getElementById('statusMsg').textContent = d.message || '';
+    }
+
+    async function simAlert(level) {
+      const res = await fetch('/api/alerts/simulate', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ level })
+      });
+      const d = await res.json();
+      if (d.state) renderAlertState(d.state);
+    }
+
+    function renderAlertState(al) {
+      if (!al) return;
+      const badge = document.getElementById('alertStateBadge');
+      const prev = document.getElementById('alertPreview');
+      if (!badge || !prev) return;
+      if (al.state === 'IDLE') {
+        badge.textContent = 'IDLE • Bình thường';
+        badge.className = 'badge';
+        prev.textContent = 'Chưa có cảnh báo. Xác nhận 8s liên tục (chống báo giả) • Cooldown 2.5p.';
+      } else if (al.state === 'CONFIRMING') {
+        badge.textContent = `Đang xác nhận ${al.confirm_elapsed_sec}/${al.confirm_delay_sec}s`;
+        badge.className = 'badge uart';
+        prev.textContent = `Đang xác minh đối tượng (${al.current_label}) để tránh báo giả do bóng cây...`;
+      } else {
+        const n = al.latest_notification || {};
+        const snoozeTxt = al.snooze_remaining_sec > 0 ? ` • Tạm dừng ${Math.ceil(al.snooze_remaining_sec / 60)}p` : '';
+        badge.textContent = `LẦN ${al.alert_level}${snoozeTxt}`;
+        badge.className = 'badge ' + (al.alert_level >= 3 ? 'alloff' : 'offline');
+        const snapLink = n.snapshot_url ? ` <a href="${n.snapshot_url}" target="_blank" style="color:var(--green-dark); font-weight:700;">[Xem ảnh Snapshot]</a>` : '';
+        prev.innerHTML = `<strong>${n.title || ''}</strong><br/>${n.body || ''}${snapLink}`;
+      }
+    }
+
+    function applyStatus(data) {
+      const d = data.iot || {};
+      const ai = data.ai || {};
+      if (data.alert) renderAlertState(data.alert);
+      isSerialConnected = !!d.serial_connected;
+      activeSerialPort = d.serial_port || '';
+      const btnConn = document.getElementById('btnConnect');
+      const portSel = document.getElementById('portSelect');
+      btnConn.textContent = isSerialConnected ? `Ngắt COM (${activeSerialPort})` : 'Kết nối COM';
+      btnConn.className = isSerialConnected ? 'danger' : 'primary';
+      if (activeSerialPort && Array.from(portSel.options).some(o => o.value === activeSerialPort)) {
+        portSel.value = activeSerialPort;
+      }
+      portSel.disabled = isSerialConnected;
+
+      const connParts = [];
+      if (isSerialConnected) connParts.push(`${activeSerialPort} (RX: ${d.serial_rx_count || 0})`);
+      if (d.wifi_connected) connParts.push(`Wi-Fi HTTP${d.wifi_ip ? ' ' + d.wifi_ip : ''} (RX: ${d.wifi_rx_count || 0})`);
+      document.getElementById('rxInfo').textContent = connParts.length ? connParts.join(' • ') : 'Chưa kết nối';
+
+      document.getElementById('temp').textContent = Number(d.temp || 0).toFixed(1);
+      document.getElementById('humid').textContent = Number(d.humid || 0).toFixed(1);
+      document.getElementById('lux').textContent = Number(d.lux || 0).toFixed(0);
+      document.getElementById('soilPct').textContent = d.soil_pct ?? 0;
+      document.getElementById('soilAdc').textContent = d.soil_adc ?? 0;
+
+      const p1 = Number(d.pump_pwm || 0);
+      const p2 = Number(d.pump2 || 0);
+      const p3 = Number(d.pump3 || 0);
+      const fn = Number(d.fan_pwm || 0);
+
+      state.fan = fn > 0;
+      state.pump1 = p1 > 0;
+      state.pump2 = p2 > 0;
+      state.pump3 = p3 > 0;
+      state.buzzer = Number(d.buzzer || 0) > 0;
+
+      const syncMotorCard = (key, pwmVal) => {
+        const on = pwmVal > 0;
+        const st = document.getElementById(uiMap[key].st);
+        const pct = Math.round((pwmVal / 255) * 100);
+        st.textContent = on ? `Đang bật • ${pct}%` : 'Đang tắt';
+        st.className = 'badge ' + (on ? 'offline' : '');
+        if (on && !dragging[key]) {
+          targetPwm[key] = pwmVal;
+          document.getElementById(uiMap[key].sl).value = pwmVal;
+          document.getElementById(uiMap[key].lbl).textContent = formatPwm(pwmVal);
+        }
+      };
+      syncMotorCard('pump1', p1);
+      syncMotorCard('pump2', p2);
+      syncMotorCard('pump3', p3);
+      syncMotorCard('fan', fn);
+      document.getElementById('btnBuzzer').textContent = state.buzzer ? 'Tắt Còi Báo Động' : 'Bật Còi Báo Động';
+      if (state.buzzer) startWebSiren();
+      else stopWebSiren();
+
+      const badge = document.getElementById('modeBadge');
+      badge.textContent = d.mode || 'UART';
+      badge.className = 'badge ' + (d.mode === 'UART' ? 'uart' : d.mode === 'ALL_OFF' ? 'alloff' : 'offline');
+      const isAutoMode = d.mode === 'OFFLINE';
+      document.getElementById('btnModeAuto').className = isAutoMode ? 'success' : '';
+      document.getElementById('btnModeManual').className = !isAutoMode ? 'success' : '';
+      if (ai.pest_config) {
+        renderPestConfigUI(ai.pest_config);
+      }
+
+      if (ai.camera_index !== undefined && ai.camera_index >= 0) {
+        document.getElementById('camIndexSelect').value = String(ai.camera_index);
+      }
+      if (ai.counts) {
+        document.getElementById('cntHealthy').textContent = ai.counts.healthy_leaf ?? ai.counts.healthy ?? 0;
+        const redEl = document.getElementById('cntRedChili');
+        if (redEl) redEl.textContent = ai.counts.red_chili ?? 0;
+        const grnEl = document.getElementById('cntGreenChili');
+        if (grnEl) grnEl.textContent = ai.counts.green_chili ?? 0;
+        document.getElementById('cntPest').textContent = ai.counts.pest ?? 0;
+        const disEl = document.getElementById('cntDisease');
+        if (disEl) disEl.textContent = ai.counts.disease ?? 0;
+      }
+      if (isSerialConnected && d.wifi_connected) {
+        document.getElementById('statusMsg').textContent = `Đã kết nối ổn định (${activeSerialPort} + Wi-Fi)`;
+      } else if (isSerialConnected) {
+        document.getElementById('statusMsg').textContent = `Đã kết nối qua cáp USB (${activeSerialPort})`;
+      } else if (d.wifi_connected) {
+        document.getElementById('statusMsg').textContent = d.serial_error ? 'Đang chạy qua Wi-Fi (USB đang tự kết nối lại...)' : 'Đang kết nối qua Wi-Fi';
+      } else if (d.serial_error) {
+        document.getElementById('statusMsg').textContent = d.serial_error;
+      } else if (d.error) {
+        document.getElementById('statusMsg').textContent = d.error;
+      } else {
+        document.getElementById('statusMsg').textContent = 'Chưa kết nối mạch điều khiển';
+      }
+    }
+
+    function startWebSocket() {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${proto}//${location.host}/ws`);
+      ws.onmessage = (ev) => applyStatus(JSON.parse(ev.data));
+      ws.onclose = () => setTimeout(startWebSocket, 1500);
+    }
+
+    refreshPorts();
+    loadPestConfig();
+    loadHistory();
+    startWebSocket();
+    setInterval(loadHistory, 6000);
+  </script>
+</body>
+</html>

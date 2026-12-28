@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "AgriSmart CK-A10",
+    "slug": "smart-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "agrismart",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.nhom2.agrismart",
+      "adaptiveIcon": {
+        "backgroundColor": "#16a34a"
+      },
+      "usesCleartextTraffic": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nhom2.agrismart"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
